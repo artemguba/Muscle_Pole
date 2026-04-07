@@ -7,10 +7,3 @@ Myscle_Pole_env/
 .venv/
 venv/
 .env/
-
-# Артефакты прогонов (графики, веса, логи данных)
-*.png
-*.jpg
-*.jpeg
-*.pth
-*.csv
