@@ -1,0 +1,9 @@
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+Myscle_Pole_env/
+.venv/
+venv/
+.env/

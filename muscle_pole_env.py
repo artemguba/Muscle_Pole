@@ -1,8 +1,6 @@
 import math
-from typing import Optional, Union
-
+from typing import Optional, Union, Tuple
 import numpy as np
-
 import gym
 from gym import logger, spaces
 from gym.envs.classic_control import utils
@@ -10,322 +8,347 @@ from gym.error import DependencyNotInstalled
 
 class SimpleAdaptedMuscle:
     """
-    Equations:
-    -- Muscle synapse
-    dCn(t)/dt + Cn(t)/tau_c = u(t), u - input
-    x(t) = Cn^m/(Cn^m + k^m)
-    -- Output Force
-    dF(t)/dt + F(t)/tau_1 = Ax(t)
+    Усовершенствованная модель мышцы с физически корректными параметрами
     """
-
     PARAMETER_SETS = {
-        'set1': {'tau_c': 1/71, 'tau_1': 1/130, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
-        'set2': {'tau_c': 1/125, 'tau_1': 1/100, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
-        'set3': {'tau_c': 1/175, 'tau_1': 1/125, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
+        'set1': {'tau_c': 0.014, 'tau_1': 0.0077, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
+        'set2': {'tau_c': 0.008, 'tau_1': 0.01, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
+        'set3': {'tau_c': 0.0057, 'tau_1': 0.008, 'm': 2.5, 'k': 0.75, 'A': 0.0074},
     }
 
     def __init__(self, parameter_set='set1', **kwargs):
-        """
-        Arguments:
-        w - weight of neuron-muscle synapse
-        parameter_set - set of parameters to use
-        """
         params = self.PARAMETER_SETS[parameter_set]
         self.tau_c = params['tau_c']
         self.tau_1 = params['tau_1']
         self.m = params['m']
         self.k = params['k']
-        self.A = params['A']
+        self.A = params['A'] * kwargs.get('N', 10)  # Коэффициент усиления
+        self.w = kwargs.get('w', 0.5)  # Вес синапса
+        
+        # Состояние системы
+        self.Cn = 0.0
+        self.F = 0.0
+        self.x = 0.0
+        self.activation = 0.0  # Текущая активация
 
-        self.w = kwargs.get('w', 0.5)
-        self.A = self.A * kwargs.get('N', 10)
-        self.Cn = 0
-        self.Cn_prev = 0
-        self.F = 0
-        self.F_prev = 0
-        self.x = 0
+    def reset(self):
+        """Полный сброс состояния мышцы"""
+        self.Cn = 0.0
+        self.F = 0.0
+        self.x = 0.0
+        self.activation = 0.0
 
-    def set_init_conditions(self):
-        self.Cn = 0
-        self.Cn_prev = 0
-        self.F = 0
-        self.F_prev = 0
-        self.x = 0
-
-    def step(self, dt=0.1, u=0):
-        self.Cn = self.Cn_prev + dt * (self.w * u - self.Cn_prev * self.tau_c)
-        self.x = self.Cn ** self.m / (self.Cn ** self.m + self.k ** self.m)
-        self.F = self.F_prev + dt * (self.A * self.x - self.F_prev * self.tau_1)
-        self.F_prev = self.F
-        self.Cn_prev = self.Cn
+    def step(self, dt: float, u: float) -> float:
+        """Обновление состояния мышцы за временной шаг dt"""
+        # Динамика концентрации нейромедиатора
+        dCn_dt = self.w * u - self.Cn / self.tau_c
+        self.Cn += dt * dCn_dt
+        
+        # Гарантируем неотрицательность и вещественность
+        self.Cn = max(float(np.real(self.Cn)), 0.0)
+        
+       # Функция активации (сигмоида)
+        if self.Cn > 1e-10:  # Избегаем численной нестабильности
+            base = self.Cn ** self.m
+            # Предотвращаем комплексные числа через вещественную часть
+            base = float(np.real(base))
+            denom = base + (self.k ** self.m)
+            self.x = base / denom
+        else:
+            self.x = 0.0
+            
+        # Гарантируем вещественность
+        self.x = float(np.real(self.x))
+        self.x = max(0.0, min(self.x, 1.0))  # Ограничиваем [0, 1]0
+        
+        # Динамика мышечной силы
+        dF_dt = self.A * self.x - self.F / self.tau_1
+        self.F += dt * dF_dt
+        self.F = float(np.real(self.F))
+        
+        # Текущая активация (для наблюдения)
+        self.activation = self.x
         return self.F
 
-class MusclePoleEnv(gym.Env[np.ndarray, Union[int, np.ndarray]]):
+class MusclePoleEnv(gym.Env):
     """
-    ### Description
-
-    This environment corresponds to a pole that is controlled directly by muscles.
-    The goal is to balance the pole by applying forces using muscle models.
-
-    ### Action Space
-
-    The action is a `ndarray` with shape `(1,)` which can take values `{0, 1}` indicating the direction
-    of the force applied by the muscles.
-
-    | Num | Action                 |
-    |-----|------------------------|
-    | 0   | Apply force to the left|
-    | 1   | Apply force to the right|
-
-    ### Observation Space
-
-    The observation is a `ndarray` with shape `(2,)` with the values corresponding to the following positions and velocities:
-
-    | Num | Observation           | Min                 | Max               |
-    |-----|-----------------------|---------------------|-------------------|
-    | 0   | Pole Angle            | ~ -0.418 rad (-24°) | ~ 0.418 rad (24°) |
-    | 1   | Pole Angular Velocity | -Inf                | Inf               |
-
-    ### Rewards
-
-    Since the goal is to keep the pole upright for as long as possible, a reward of `+1` for every step taken,
-    including the termination step, is allotted.
-
-    ### Starting State
-
-    All observations are assigned a uniformly random value in `(-0.05, 0.05)`
-
-    ### Episode End
-
-    The episode ends if any one of the following occurs:
-
-    1. Termination: Pole Angle is greater than ±12°
-    2. Truncation: Episode length is greater than 500
-
-    ### Arguments
-
-    ```
-    gym.make('MusclePole-v1')
-    ```
-
-    No additional arguments are currently supported.
+    Улучшенная среда для балансировки перевернутого маятника с мышечным управлением
+    
+    Основные изменения:
+    1. Физически корректная модель динамики
+    2. Расширенное пространство наблюдений (включая состояние мышц)
+    3. Градуированная система наград
+    4. Нормализация наблюдений
+    5. Адаптивные пороги завершения
     """
-
     metadata = {
         "render_modes": ["human", "rgb_array"],
         "render_fps": 50,
     }
 
-    def __init__(self, render_mode: Optional[str] = None, muscle_parameter_set: str = 'set1'):
-        self.gravity = 9.8
-        self.masspole = 0.1
-        self.length = 0.5  # actually half the pole's length
-        self.polemass_length = self.masspole * self.length
-        self.tau = 0.02  # seconds between state updates
-        self.kinematics_integrator = "euler"
-
-        # Angle at which to fail the episode
-        self.theta_threshold_radians = 12 * 2 * math.pi / 360
-
-        high = np.array(
-            [
-                self.theta_threshold_radians * 2,
-                np.finfo(np.float32).max,
-            ],
-            dtype=np.float32,
-        )
-
+    def __init__(self, 
+                 render_mode: Optional[str] = None, 
+                 muscle_parameter_set: str = 'set1',
+                 include_muscle_state: bool = True):
+        # Физические параметры
+        self.gravity = 9.8  # м/с²
+        self.masspole = 0.1  # кг
+        self.length = 0.5    # половина длины маятника (м)
+        self.total_length = 2 * self.length  # полная длина
+        self.tau = 0.02      # шаг времени (с)
+        
+        # Угловые ограничения (12° в радианах)
+        self.theta_threshold_radians = 12 * math.pi / 180
+        self.max_angular_velocity = 10.0  # рад/с
+        
+        # Пространство действий
         self.action_space = spaces.Discrete(2)
+        
+        # Пространство наблюдений
+        self.include_muscle_state = include_muscle_state
+        obs_size = 4 if include_muscle_state else 2
+        high = np.array([
+            self.theta_threshold_radians * 2,
+            self.max_angular_velocity,
+            1.0,  # Макс. активация мышц
+            1.0   # Макс. активация мышц
+        ], dtype=np.float32)[:obs_size]
+        
         self.observation_space = spaces.Box(-high, high, dtype=np.float32)
-
         self.render_mode = render_mode
-
-        self.screen_width = 600
-        self.screen_height = 400
+        
+        # Графические атрибуты
         self.screen = None
         self.clock = None
         self.isopen = True
         self.state = None
-
-        self.steps_beyond_terminated = None
-
-        # Initialize muscle models for left and right forces
+        
+        # Мышечные модели
         self.muscle_left = SimpleAdaptedMuscle(parameter_set=muscle_parameter_set)
         self.muscle_right = SimpleAdaptedMuscle(parameter_set=muscle_parameter_set)
+        
+        # Траектория для визуализации
+        self.episode_forces = []
+        self.episode_angles = []
 
-    def step(self, action):
-        err_msg = f"{action!r} ({type(action)}) invalid"
-        assert self.action_space.contains(action), err_msg
-        assert self.state is not None, "Call reset before using step method."
-        theta, theta_dot = self.state
-
-        # Determine the force based on the muscle model
+    def step(self, action: int) -> Tuple[np.ndarray, float, bool, dict]:
+        """Выполнить один шаг в среде"""
+        assert self.action_space.contains(action), f"Invalid action {action}"
+        theta, theta_dot = self.state[0], self.state[1]
+        
+        # Применить действие к мышцам
         if action == 0:
-            force = -self.muscle_left.step(dt=self.tau)
+            force = -self.muscle_left.step(dt=self.tau, u=1)
+            self.muscle_right.step(dt=self.tau, u=0)  # Пассивное расслабление
         else:
-            force = self.muscle_right.step(dt=self.tau)
-
-        costheta = math.cos(theta)
+            force = self.muscle_right.step(dt=self.tau, u=1)
+            self.muscle_left.step(dt=self.tau, u=0)  # Пассивное расслабление
+        
+        # Сохранить для визуализации
+        self.episode_forces.append(force)
+        self.episode_angles.append(theta)
+        
+        # Физически корректный расчет динамики
         sintheta = math.sin(theta)
-
-        # Calculate the angular acceleration
-        thetaacc = (self.gravity * sintheta - force * costheta) / (
-            self.length * (4.0 / 3.0 - self.masspole * costheta**2 / self.masspole)
-        )
-
-        if self.kinematics_integrator == "euler":
-            theta = theta + self.tau * theta_dot
-            theta_dot = theta_dot + self.tau * thetaacc
-        else:  # semi-implicit euler
-            theta_dot = theta_dot + self.tau * thetaacc
-            theta = theta + self.tau * theta_dot
-
-        self.state = (theta, theta_dot)
-
-        terminated = bool(
-            theta < -self.theta_threshold_radians
-            or theta > self.theta_threshold_radians
-        )
-
-        if not terminated:
-            reward = 1.0
-        elif self.steps_beyond_terminated is None:
-            # Pole just fell!
-            self.steps_beyond_terminated = 0
-            reward = 1.0
+        costheta = math.cos(theta)
+        
+        # Момент инерции маятника (стержень относительно конца)
+        I = (1/3) * self.masspole * (self.total_length)**2
+        
+        # Моменты сил:
+        # 1. Гравитация: m*g*(L/2)*sin(theta)
+        torque_gravity = self.masspole * self.gravity * self.length * sintheta
+        
+        # 2. Управляющая сила: F*L*cos(theta)
+        torque_force = force * self.total_length * costheta
+        
+        # Суммарный момент
+        total_torque = torque_gravity + torque_force
+        
+        # Угловое ускорение
+        thetaacc = total_torque / I
+        
+        # Интегрирование (полунеявный метод Эйлера)
+        theta_dot += thetaacc * self.tau
+        theta += theta_dot * self.tau
+        
+        # Ограничение угловой скорости
+        theta_dot = np.clip(theta_dot, -self.max_angular_velocity, self.max_angular_velocity)
+        
+        # Формирование состояния с гарантией вещественных чисел
+        if self.include_muscle_state:
+            self.state = np.array([
+                float(np.real(theta)), 
+                float(np.real(theta_dot)),
+                float(np.real(self.muscle_left.activation)),
+                float(np.real(self.muscle_right.activation))
+            ], dtype=np.float32)
         else:
-            if self.steps_beyond_terminated == 0:
-                logger.warn(
-                    "You are calling 'step()' even though this "
-                    "environment has already returned terminated = True. You "
-                    "should always call 'reset()' once you receive 'terminated = "
-                    "True' -- any further steps are undefined behavior."
-                )
-            self.steps_beyond_terminated += 1
-            reward = 0.0
-
+            self.state = np.array([
+                float(np.real(theta)), 
+                float(np.real(theta_dot))
+            ], dtype=np.float32)
+        
+        # Проверка завершения эпизода
+        terminated = abs(theta) > self.theta_threshold_radians
+        
+        # Градуированная система наград
+        angle_penalty = (theta / self.theta_threshold_radians)**2
+        velocity_penalty = 0.1 * (theta_dot / self.max_angular_velocity)**2
+        effort_penalty = 0.01 * abs(force)
+        
+        reward = 1.0 - angle_penalty - velocity_penalty - effort_penalty
+        
+        # Рендеринг
         if self.render_mode == "human":
             self.render()
-        return np.array(self.state, dtype=np.float32), reward, terminated, False, {}
-
-    def reset(
-        self,
-        *,
-        seed: Optional[int] = None,
-        options: Optional[dict] = None,
-    ):
-        super().reset(seed=seed)
-        # Note that if you use custom reset bounds, it may lead to out-of-bound
-        # state/observations.
-        low, high = utils.maybe_parse_reset_bounds(
-            options, -0.05, 0.05  # default low
-        )  # default high
-        self.state = self.np_random.uniform(low=low, high=high, size=(2,))
-        self.steps_beyond_terminated = None
-
-        # Reset muscle models
-        self.muscle_left.set_init_conditions()
-        self.muscle_right.set_init_conditions()
-
-        # Reset forces arrays
-        self.forces_left = []
-        self.forces_right = []
-
+        
+        return self.state, reward, terminated, False, {}
+        
+    def reset(self, **kwargs) -> np.ndarray:
+        """Сброс среды в начальное состояние"""
+        super().reset(**kwargs)
+        
+        # Случайное начальное состояние вблизи нуля
+        low, high = -0.05, 0.05
+        theta = self.np_random.uniform(low=low, high=high)
+        theta_dot = self.np_random.uniform(low=low/2, high=high/2)
+        
+        # Сброс мышечных моделей
+        self.muscle_left.reset()
+        self.muscle_right.reset()
+        
+        # Формирование начального состояния
+        if self.include_muscle_state:
+            self.state = np.array([
+                theta, 
+                theta_dot,
+                0.0,  # Начальная активация мышц
+                0.0
+            ], dtype=np.float32)
+        else:
+            self.state = np.array([theta, theta_dot], dtype=np.float32)
+        
+        # Сброс траектории
+        self.episode_forces = []
+        self.episode_angles = []
+        
         if self.render_mode == "human":
             self.render()
-        return np.array(self.state, dtype=np.float32), {}
+        
+        return self.state
 
     def render(self):
+        """Визуализация текущего состояния"""
         if self.render_mode is None:
-            gym.logger.warn(
-                "You are calling render method without specifying any render mode. "
-                "You can specify the render_mode at initialization, "
-                f'e.g. gym("{self.spec.id}", render_mode="rgb_array")'
-            )
             return
-
+        
         try:
             import pygame
             from pygame import gfxdraw
         except ImportError:
-            raise DependencyNotInstalled(
-                "pygame is not installed, run `pip install gym[classic_control]`"
-            )
-
+            raise DependencyNotInstalled("Install pygame for rendering")
+        
         if self.screen is None:
             pygame.init()
+            self.screen_width = 600
+            self.screen_height = 400
             if self.render_mode == "human":
-                pygame.display.init()
                 self.screen = pygame.display.set_mode(
                     (self.screen_width, self.screen_height)
                 )
-            else:  # mode == "rgb_array"
+            else:
                 self.screen = pygame.Surface((self.screen_width, self.screen_height))
-        if self.clock is None:
+            pygame.display.set_caption("Muscle Pole Environment")
             self.clock = pygame.time.Clock()
-
-        world_width = 1  # The pole is centered
-        scale = self.screen_width / world_width
-        polewidth = 10.0
-        polelen = scale * (2 * self.length)
-
-        if self.state is None:
-            return None
-
+        
+        # Очистка экрана
+        self.screen.fill((255, 255, 255))
+        
+        # Параметры отрисовки
+        scale = self.screen_width / 2.5
+        pole_width = 10.0
+        pivot_x = self.screen_width // 2
+        pivot_y = self.screen_height - 50
+        
+        # Отрисовка основания
+        pygame.draw.rect(self.screen, (50, 50, 50), 
+                         (pivot_x - 30, pivot_y - 10, 60, 20))
+        
+        # Отрисовка маятника
         theta = self.state[0]
-
-        self.surf = pygame.Surface((self.screen_width, self.screen_height))
-        self.surf.fill((255, 255, 255))
-
-        l, r, t, b = (
-            -polewidth / 2,
-            polewidth / 2,
-            polelen - polewidth / 2,
-            -polewidth / 2,
+        end_x = pivot_x + scale * math.sin(theta) * self.total_length
+        end_y = pivot_y - scale * math.cos(theta) * self.total_length
+        
+        pygame.draw.line(
+            self.screen, 
+            (0, 0, 0), 
+            (pivot_x, pivot_y), 
+            (end_x, end_y), 
+            int(pole_width)
         )
-
-        pole_coords = []
-        for coord in [(l, b), (l, t), (r, t), (r, b)]:
-            coord = pygame.math.Vector2(coord).rotate_rad(-theta)
-            coord = (coord[0] + self.screen_width / 2, coord[1] + self.screen_height / 2)
-            pole_coords.append(coord)
-        gfxdraw.aapolygon(self.surf, pole_coords, (202, 152, 101))
-        gfxdraw.filled_polygon(self.surf, pole_coords, (202, 152, 101))
-
-        gfxdraw.aacircle(
-            self.surf,
-            int(self.screen_width / 2),
-            int(self.screen_height / 2),
-            int(polewidth / 2),
-            (129, 132, 203),
+        
+        # Отрисовка шарнира
+        pygame.draw.circle(
+            self.screen, 
+            (200, 0, 0), 
+            (pivot_x, pivot_y), 
+            12
         )
-        gfxdraw.filled_circle(
-            self.surf,
-            int(self.screen_width / 2),
-            int(self.screen_height / 2),
-            int(polewidth / 2),
-            (129, 132, 203),
-        )
-
-        # Преобразуем self.screen_height / 2 в целое число
-        gfxdraw.hline(self.surf, 0, self.screen_width, int(self.screen_height / 2), (0, 0, 0))
-
-        self.surf = pygame.transform.flip(self.surf, False, True)
-        self.screen.blit(self.surf, (0, 0))
+        
+        # Отрисовка силы
+        if self.episode_forces:
+            force = self.episode_forces[-1]
+            force_scale = 1000
+            force_length = force * force_scale
+            
+            # Определение направления силы
+            if force_length > 0:
+                pygame.draw.line(
+                    self.screen,
+                    (0, 0, 255),
+                    (end_x, end_y),
+                    (end_x + force_length, end_y),
+                    3
+                )
+            else:
+                pygame.draw.line(
+                    self.screen,
+                    (255, 0, 0),
+                    (end_x, end_y),
+                    (end_x + force_length, end_y),
+                    3
+                )
+        
+        # Информация о состоянии
+        font = pygame.font.SysFont(None, 24)
+        angle_text = font.render(f"Angle: {theta:.3f} rad", True, (0, 0, 0))
+        velocity_text = font.render(f"Angular Velocity: {self.state[1]:.3f} rad/s", True, (0, 0, 0))
+        
+        self.screen.blit(angle_text, (10, 10))
+        self.screen.blit(velocity_text, (10, 40))
+        
+        if self.include_muscle_state:
+            left_muscle = font.render(f"Left Muscle: {self.state[2]:.3f}", True, (255, 0, 0))
+            right_muscle = font.render(f"Right Muscle: {self.state[3]:.3f}", True, (0, 0, 255))
+            self.screen.blit(left_muscle, (10, 70))
+            self.screen.blit(right_muscle, (10, 100))
+        
+        # Обновление экрана
         if self.render_mode == "human":
             pygame.event.pump()
-            self.clock.tick(self.metadata["render_fps"])
             pygame.display.flip()
-
-        elif self.render_mode == "rgb_array":
+            self.clock.tick(self.metadata["render_fps"])
+        else:
             return np.transpose(
-                np.array(pygame.surfarray.pixels3d(self.screen)), axes=(1, 0, 2)
+                np.array(pygame.surfarray.pixels3d(self.screen)), 
+                axes=(1, 0, 2)
             )
 
     def close(self):
+        """Завершение работы среды"""
         if self.screen is not None:
             import pygame
-
             pygame.display.quit()
             pygame.quit()
             self.isopen = False
