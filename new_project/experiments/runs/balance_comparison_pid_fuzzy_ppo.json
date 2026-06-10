@@ -1,0 +1,152 @@
+{
+  "env": {
+    "current_levels": [
+      80.0,
+      140.0,
+      220.0,
+      320.0,
+      450.0
+    ],
+    "action_layout": "alternate",
+    "muscle_N": 10000,
+    "muscle_w": 25.5,
+    "theta_threshold_deg": 12.0
+  },
+  "reward": {
+    "angle_scale": 7.0,
+    "velocity_penalty_coef": 0.007,
+    "effort_penalty_coef": 0.0004,
+    "survival_bonus": 0.12,
+    "survival_deg": 2.0,
+    "upright_bonus_per_step": 0.015,
+    "termination_penalty": -2.0,
+    "progress_bonus_coef": 0.0,
+    "reward_scale": 1.0,
+    "center_on_reset": true,
+    "origin_drift_penalty_coef": 1.5,
+    "origin_velocity_drift_coef": 1.2,
+    "upright_bonus_max_deg": 3.0
+  },
+  "ppo_run": "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_train_20260602_232938",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "max_steps": 2000,
+  "metrics": {
+    "PID": {
+      "mean_len": 2000.0,
+      "std_len": 0.0,
+      "lengths_per_seed": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "Нечёткий": {
+      "mean_len": 2000.0,
+      "std_len": 0.0,
+      "lengths_per_seed": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "PPO (c_v=0.007)": {
+      "mean_len": 2000.0,
+      "std_len": 0.0,
+      "min_len": 2000,
+      "max_len": 2000,
+      "n_seeds": 20,
+      "run_dir": "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_train_20260602_232938"
+    }
+  },
+  "portrait_seed": 0,
+  "portrait_lengths": {
+    "PID": 2000,
+    "Нечёткий": 2000,
+    "PPO (c_v=0.007)": 2000
+  },
+  "quality_mean_over_seeds": {
+    "PID": {
+      "theta_std_deg": 0.047739165090024474,
+      "theta_range_deg": 0.3611673951148987,
+      "theta_mean_deg": 0.0002803484701871639,
+      "max_abs_theta_dot_deg_s": 1.642408698797226,
+      "mean_abs_theta_dot_deg_s": 0.4527248665690422,
+      "reward": 2221.920532451905,
+      "length": 2000.0
+    },
+    "Нечёткий": {
+      "theta_std_deg": 0.18851624019443988,
+      "theta_range_deg": 1.7111122906208038,
+      "theta_mean_deg": 0.26926561295986173,
+      "max_abs_theta_dot_deg_s": 4.261307346820831,
+      "mean_abs_theta_dot_deg_s": 0.8074748069047928,
+      "reward": 1845.708463552702,
+      "length": 2000.0
+    },
+    "PPO (c_v=0.007)": {
+      "theta_std_deg": 0.08129338308036678,
+      "theta_range_deg": 0.41462488099511197,
+      "theta_mean_deg": 0.1306989727409254,
+      "max_abs_theta_dot_deg_s": 7.447999502611632,
+      "mean_abs_theta_dot_deg_s": 1.890820846135279,
+      "reward": 2222.9013296666535,
+      "length": 2000.0
+    }
+  },
+  "ppo_label": "PPO (c_v=0.007)"
+}

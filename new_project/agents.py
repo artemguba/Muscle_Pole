@@ -145,7 +145,9 @@ class PPOAgent:
                 surr1 = ratios * batch_advantages
                 surr2 = torch.clamp(ratios, 1 - self.clip_epsilon, 1 + self.clip_epsilon) * batch_advantages
                 actor_loss = -torch.min(surr1, surr2).mean()
-                critic_loss = nn.SmoothL1Loss()(new_values.squeeze(), batch_returns)
+                v_pred = new_values.view(-1)
+                v_tgt = batch_returns.view(-1)
+                critic_loss = nn.SmoothL1Loss()(v_pred, v_tgt)
                 entropy = dist.entropy().mean()
                 total_loss = actor_loss + 0.5 * critic_loss - self.entropy_coef * entropy  # ✅ Баланс потерь
 

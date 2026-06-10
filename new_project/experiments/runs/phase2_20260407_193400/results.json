@@ -1,0 +1,382 @@
+{
+  "B_alt_O2_R0": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": false,
+      "include_theta_integral": false
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.2,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "current_levels": [
+        50.0,
+        100.0,
+        150.0,
+        200.0,
+        250.0,
+        300.0,
+        350.0,
+        400.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 55.3,
+      "std_len": 0.8426149773176358,
+      "mean_abs_theta": 0.0510968093943852,
+      "mean_abs_force": 3.708691401523321,
+      "action_hist": [
+        0,
+        28,
+        0,
+        381,
+        0,
+        312,
+        0,
+        2,
+        0,
+        324,
+        0,
+        5,
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_actions": 19
+    }
+  },
+  "B_alt_O4_R0": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": true,
+      "include_theta_integral": true
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.2,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "current_levels": [
+        50.0,
+        100.0,
+        150.0,
+        200.0,
+        250.0,
+        300.0,
+        350.0,
+        400.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 71.75,
+      "std_len": 12.267334673840118,
+      "mean_abs_theta": 0.08442829552529454,
+      "mean_abs_force": 5.665035522740446e-07,
+      "action_hist": [
+        832,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        429,
+        0,
+        0,
+        0,
+        0,
+        0,
+        103,
+        0,
+        59,
+        6
+      ],
+      "n_actions": 19
+    }
+  },
+  "C_grid_O2_R0": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": false,
+      "include_theta_integral": false
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.2,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid",
+      "grid_side": 3
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 70.45,
+      "std_len": 12.334808470341159,
+      "mean_abs_theta": 0.07926772854705492,
+      "mean_abs_force": 0.5074409139183129,
+      "action_hist": [
+        0,
+        0,
+        0,
+        350,
+        0,
+        0,
+        0,
+        979,
+        80,
+        0
+      ],
+      "n_actions": 10
+    }
+  },
+  "C_grid_O4_R0": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": true,
+      "include_theta_integral": true
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.2,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid",
+      "grid_side": 3
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 71.75,
+      "std_len": 12.267334673840118,
+      "mean_abs_theta": 0.08442829703363151,
+      "mean_abs_force": 6.515175836495706e-08,
+      "action_hist": [
+        1291,
+        0,
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0,
+        123
+      ],
+      "n_actions": 10
+    }
+  },
+  "O4_R0_P_lr": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": true,
+      "include_theta_integral": true
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0001,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.2,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "syn_tau": 0.12,
+      "u_gain": 0.35
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 71.75,
+      "std_len": 12.267334673840118,
+      "mean_abs_theta": 0.08442829718256518,
+      "mean_abs_force": 0.0,
+      "action_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        490,
+        0,
+        0,
+        0,
+        0,
+        945
+      ],
+      "n_actions": 11
+    }
+  },
+  "O4_R0_P_clip": {
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": true,
+      "include_theta_integral": true
+    },
+    "reward": {
+      "angle_scale": 1.8,
+      "velocity_penalty_coef": 0.0008,
+      "effort_penalty_coef": 0.0004,
+      "survival_bonus": 0.12,
+      "survival_deg": 6.0,
+      "upright_bonus_per_step": 0.015,
+      "termination_penalty": -2.0
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "entropy_coef": 0.02,
+      "clip_epsilon": 0.1,
+      "update_epochs": 4,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    },
+    "env": {
+      "syn_tau": 0.12,
+      "u_gain": 0.35
+    },
+    "run": {
+      "train_steps": 100000,
+      "eval_max_steps": 2000,
+      "n_eval_seeds": 20
+    },
+    "metrics": {
+      "n_seeds": 20,
+      "mean_len": 71.75,
+      "std_len": 12.267334673840118,
+      "mean_abs_theta": 0.08442829696101806,
+      "mean_abs_force": 2.8843819230053912e-08,
+      "action_hist": [
+        383,
+        0,
+        55,
+        50,
+        11,
+        349,
+        0,
+        0,
+        0,
+        0,
+        587
+      ],
+      "n_actions": 11
+    }
+  }
+}

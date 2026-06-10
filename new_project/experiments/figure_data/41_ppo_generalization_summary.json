@@ -1,0 +1,67 @@
+{
+  "sources_n": 6,
+  "targets_n": 28,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "max_steps": 1200,
+  "source_aggregate": [
+    {
+      "source_config_id": "bda96fc11d",
+      "source_label": "set2|N1000|w10.0|slow",
+      "mean_eval_len": 275.55357142857144,
+      "median_eval_len": 73.75,
+      "mean_ratio_to_own": 1.333343940095671,
+      "success_rate_800": 0.10714285714285714,
+      "success_rate_1200": 0.07142857142857142
+    },
+    {
+      "source_config_id": "ccb7bfce77",
+      "source_label": "set1|N10000|w2.0|default",
+      "mean_eval_len": 205.50892857142858,
+      "median_eval_len": 72.875,
+      "mean_ratio_to_own": 0.9134856783274132,
+      "success_rate_800": 0.10714285714285714,
+      "success_rate_1200": 0.07142857142857142
+    },
+    {
+      "source_config_id": "261f134f64",
+      "source_label": "set2|N1000|w10.0|default",
+      "mean_eval_len": 186.375,
+      "median_eval_len": 72.25,
+      "mean_ratio_to_own": 0.8161999152427668,
+      "success_rate_800": 0.10714285714285714,
+      "success_rate_1200": 0.07142857142857142
+    },
+    {
+      "source_config_id": "885c2230b7",
+      "source_label": "set1|N1000|w10.0|slow",
+      "mean_eval_len": 172.84821428571428,
+      "median_eval_len": 72.25,
+      "mean_ratio_to_own": 0.880910641586644,
+      "success_rate_800": 0.0,
+      "success_rate_1200": 0.0
+    },
+    {
+      "source_config_id": "730e8ecd20",
+      "source_label": "set1|N10000|w2.0|fast",
+      "mean_eval_len": 156.59821428571428,
+      "median_eval_len": 72.125,
+      "mean_ratio_to_own": 0.7980371472045515,
+      "success_rate_800": 0.07142857142857142,
+      "success_rate_1200": 0.07142857142857142
+    },
+    {
+      "source_config_id": "1b7e9b5ee2",
+      "source_label": "set2|N10000|w10.0|slow",
+      "mean_eval_len": 113.73214285714286,
+      "median_eval_len": 71.75,
+      "mean_ratio_to_own": 0.7659192796653197,
+      "success_rate_800": 0.03571428571428571,
+      "success_rate_1200": 0.03571428571428571
+    }
+  ]
+}

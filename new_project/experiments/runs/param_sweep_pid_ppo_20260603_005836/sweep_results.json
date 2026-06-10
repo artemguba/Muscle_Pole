@@ -1,0 +1,213 @@
+{
+  "grid": {
+    "muscle_parameter_set": [
+      "set1",
+      "set2",
+      "set3"
+    ],
+    "muscle_N": [
+      10000,
+      1000,
+      100,
+      50000
+    ],
+    "muscle_w": [
+      25.5,
+      10.0,
+      50.0,
+      2.0,
+      0.5
+    ],
+    "lif_preset": [
+      "default",
+      "fast",
+      "slow",
+      "high_Vth",
+      "low_Vth",
+      "leaky_fast"
+    ]
+  },
+  "train_steps": 200000,
+  "theta_threshold_deg": 24.0,
+  "pid_fail_below": 300,
+  "ppo_win_above": 500,
+  "ppo_margin": 80,
+  "pid_screen_only": false,
+  "ppo_on_pid_fail_only": false,
+  "reward_mode": "phase3",
+  "rows": [
+    {
+      "config_id": "730e8ecd20",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "fast",
+      "lif_params": {
+        "tau_m": 5.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 1.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 111.6,
+        "std_len": 18.8849146145806,
+        "lengths_per_seed": [
+          127,
+          127,
+          109,
+          87,
+          88,
+          95,
+          145,
+          116,
+          127,
+          95
+        ],
+        "quality_per_seed": [
+          {
+            "length": 127,
+            "theta_std_deg": 5.260556697845459,
+            "max_abs_theta_deg": 25.19503402709961,
+            "max_abs_theta_dot_deg_s": 88.75386810302734
+          },
+          {
+            "length": 127,
+            "theta_std_deg": 5.25820779800415,
+            "max_abs_theta_deg": 25.122922897338867,
+            "max_abs_theta_dot_deg_s": 88.49375915527344
+          },
+          {
+            "length": 109,
+            "theta_std_deg": 5.41227388381958,
+            "max_abs_theta_deg": 24.72694206237793,
+            "max_abs_theta_dot_deg_s": 87.06006622314453
+          },
+          {
+            "length": 87,
+            "theta_std_deg": 5.657410144805908,
+            "max_abs_theta_deg": 24.33198356628418,
+            "max_abs_theta_dot_deg_s": 85.63001251220703
+          },
+          {
+            "length": 88,
+            "theta_std_deg": 5.727658271789551,
+            "max_abs_theta_deg": 24.723772048950195,
+            "max_abs_theta_dot_deg_s": 87.04721069335938
+          },
+          {
+            "length": 95,
+            "theta_std_deg": 5.528700828552246,
+            "max_abs_theta_deg": 24.295124053955078,
+            "max_abs_theta_dot_deg_s": 85.49710845947266
+          },
+          {
+            "length": 145,
+            "theta_std_deg": 4.813964366912842,
+            "max_abs_theta_deg": 24.062097549438477,
+            "max_abs_theta_dot_deg_s": 84.65152740478516
+          },
+          {
+            "length": 116,
+            "theta_std_deg": 5.2042341232299805,
+            "max_abs_theta_deg": 24.209922790527344,
+            "max_abs_theta_dot_deg_s": 85.18839263916016
+          },
+          {
+            "length": 127,
+            "theta_std_deg": 5.158407688140869,
+            "max_abs_theta_deg": 24.723709106445312,
+            "max_abs_theta_dot_deg_s": 87.04828643798828
+          },
+          {
+            "length": 95,
+            "theta_std_deg": 5.490969657897949,
+            "max_abs_theta_deg": 24.160051345825195,
+            "max_abs_theta_dot_deg_s": 85.0073471069336
+          }
+        ],
+        "mean_max_abs_theta_deg": 24.555155944824218
+      },
+      "include_neuron_state": false,
+      "reward_mode": "phase3",
+      "train_n_episodes": 454,
+      "train_last20_mean_len": 1458.0,
+      "ppo": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "min_len": 2000,
+        "max_len": 2000,
+        "n_seeds": 10,
+        "quality_per_seed": [
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08513272549611225,
+            "max_abs_theta_deg": 0.2303455951181677,
+            "max_abs_theta_dot_deg_s": 1.4044748302785028
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08254748460670734,
+            "max_abs_theta_deg": 0.21210881661146178,
+            "max_abs_theta_dot_deg_s": 1.337612080780838
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08570991307979259,
+            "max_abs_theta_deg": 0.27540878202353175,
+            "max_abs_theta_dot_deg_s": 1.33739041979793
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.09467419774914894,
+            "max_abs_theta_deg": 0.48472742633840366,
+            "max_abs_theta_dot_deg_s": 1.7206577338933213
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.0881985518554474,
+            "max_abs_theta_deg": 0.511025468911951,
+            "max_abs_theta_dot_deg_s": 1.9879587878873572
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08512980780460004,
+            "max_abs_theta_deg": 0.3568499566547804,
+            "max_abs_theta_dot_deg_s": 1.5865945674208997
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08137431417177302,
+            "max_abs_theta_deg": 0.21116362248399514,
+            "max_abs_theta_dot_deg_s": 1.3398648692681787
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08067751445949409,
+            "max_abs_theta_deg": 0.213235504339823,
+            "max_abs_theta_dot_deg_s": 1.3327679825554182
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.08142435381105347,
+            "max_abs_theta_deg": 0.2101874790618519,
+            "max_abs_theta_dot_deg_s": 1.3323276487973639
+          },
+          {
+            "length": 2000,
+            "theta_std_deg": 0.0842254218825337,
+            "max_abs_theta_deg": 0.4232660491333233,
+            "max_abs_theta_dot_deg_s": 1.7157155584202883
+          }
+        ],
+        "mean_max_abs_theta_deg": 0.31283187006772895
+      },
+      "pid_fail": true,
+      "ppo_ok": true,
+      "ppo_beats_pid": true,
+      "ppo_wins": true
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "A_default_5": {
+    "tag": "A_default_5",
+    "title": "A: 5 уровней, alternate (11)",
+    "n_actions": 11,
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": false,
+      "include_theta_integral": false
+    },
+    "env": {
+      "current_levels": [
+        80.0,
+        140.0,
+        220.0,
+        320.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    },
+    "eval": {
+      "mean_len": 69.2,
+      "std_len": 11.314886948912335,
+      "mean_return": 56.51568180347011,
+      "std_return": 12.77434992308971,
+      "action_hist": [
+        323,
+        24,
+        0,
+        0,
+        0,
+        0,
+        407,
+        284,
+        0,
+        0,
+        0
+      ],
+      "n_actions": 11,
+      "current_levels": [
+        80.0,
+        140.0,
+        220.0,
+        320.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    }
+  },
+  "B_alt_9": {
+    "tag": "B_alt_9",
+    "title": "B: 9 уровней, alternate (19)",
+    "n_actions": 19,
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": false,
+      "include_theta_integral": false
+    },
+    "env": {
+      "current_levels": [
+        50.0,
+        100.0,
+        150.0,
+        200.0,
+        250.0,
+        300.0,
+        350.0,
+        400.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    },
+    "eval": {
+      "mean_len": 69.2,
+      "std_len": 11.314886948912335,
+      "mean_return": 56.516664067138976,
+      "std_return": 12.776797085657403,
+      "action_hist": [
+        0,
+        377,
+        237,
+        0,
+        424,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_actions": 19,
+      "current_levels": [
+        50.0,
+        100.0,
+        150.0,
+        200.0,
+        250.0,
+        300.0,
+        350.0,
+        400.0,
+        450.0
+      ],
+      "action_layout": "alternate"
+    }
+  },
+  "C_grid_3x3": {
+    "tag": "C_grid_3x3",
+    "title": "C: сетка 3×3 (10)",
+    "n_actions": 10,
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": false,
+      "include_theta_integral": false
+    },
+    "env": {
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid",
+      "grid_side": 3
+    },
+    "eval": {
+      "mean_len": 69.2,
+      "std_len": 11.314886948912335,
+      "mean_return": 56.51356753912962,
+      "std_return": 12.769397329635368,
+      "action_hist": [
+        138,
+        341,
+        0,
+        0,
+        0,
+        104,
+        0,
+        455,
+        0,
+        0
+      ],
+      "n_actions": 10,
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid"
+    }
+  },
+  "C_grid_O4": {
+    "tag": "C_grid_O4",
+    "title": "C: сетка 3×3 + obs O4",
+    "n_actions": 10,
+    "obs": {
+      "include_muscle_state": true,
+      "include_muscle_internal": false,
+      "include_neuron_state": true,
+      "include_theta_integral": true
+    },
+    "env": {
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid",
+      "grid_side": 3
+    },
+    "eval": {
+      "mean_len": 69.2,
+      "std_len": 11.314886948912335,
+      "mean_return": 56.51626820092544,
+      "std_return": 12.776146420280204,
+      "action_hist": [
+        31,
+        0,
+        11,
+        168,
+        8,
+        0,
+        0,
+        0,
+        0,
+        820
+      ],
+      "n_actions": 10,
+      "current_levels": [
+        90.0,
+        230.0,
+        400.0
+      ],
+      "action_layout": "grid"
+    }
+  }
+}

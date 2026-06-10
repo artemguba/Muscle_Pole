@@ -13,9 +13,11 @@ class SimpleAdaptedMuscle:
         self.tau_1 = params['tau_1']
         self.m = params['m']
         self.k = params['k']
-        # ✅ Увеличили силу мышц (N=100 вместо 10)
-        self.A = params['A'] * kwargs.get('N', 100)
-        self.w = kwargs.get('w', 0.5)
+        # Параметры масштаба и чувствительности можно менять на лету
+        self.A_base = float(params['A'])
+        self.N = int(kwargs.get('N', 100))
+        self.A = self.A_base * self.N
+        self.w = float(kwargs.get('w', 0.5))
         
         self.Cn = 0.0
         self.F = 0.0
@@ -27,6 +29,14 @@ class SimpleAdaptedMuscle:
         self.F = 0.0
         self.x = 0.0
         self.activation = 0.0
+
+    def set_strength(self, *, N: int | None = None, w: float | None = None) -> None:
+        """Обновить масштаб силы (N) и/или чувствительность к u (w)."""
+        if N is not None:
+            self.N = int(max(1, N))
+            self.A = self.A_base * self.N
+        if w is not None:
+            self.w = float(w)
 
     def step(self, dt: float, u: float) -> float:
         dCn_dt = self.w * u - self.Cn / self.tau_c
