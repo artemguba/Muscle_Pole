@@ -1,0 +1,49 @@
+{
+  "source_label": "set1|N10000|w2.0|fast",
+  "train_steps": 35000,
+  "eval_max_steps": 1200,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "train_return_gain": 449.7815090363809,
+  "method_summary": [
+    {
+      "method": "A2C",
+      "mean_len": 119.75,
+      "std_len": 210.4550130075309,
+      "median_len": 71.75,
+      "success_800_rate": 0.03571428571428571
+    },
+    {
+      "method": "PPO",
+      "mean_len": 112.45535714285714,
+      "std_len": 143.90347480372643,
+      "median_len": 71.75,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "PPO_yesterday_pipeline",
+      "mean_len": 94.23214285714286,
+      "std_len": 105.21985758934693,
+      "median_len": 72.0,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "DQN",
+      "mean_len": 73.14285714285714,
+      "std_len": 3.522522287410843,
+      "median_len": 72.0,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "REINFORCE",
+      "mean_len": 71.40178571428571,
+      "std_len": 1.1086898753916345,
+      "median_len": 71.625,
+      "success_800_rate": 0.0
+    }
+  ]
+}

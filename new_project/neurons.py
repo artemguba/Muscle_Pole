@@ -5,8 +5,8 @@ class LIFNeuron:
     Leaky Integrate-and-Fire Neuron
     С полным набором наблюдаемых параметров для вектора состояния
     """
-    def __init__(self, tau_m=10.0, V_th=-55.0, V_reset=-75.0,
-                 g_L=10.0, E_L=-75.0, tref=2.0, V_init=-75.0):
+    def __init__(self, tau_m=10.0, V_th=-56.0, V_reset=-75.0,
+                 g_L=4.0, E_L=-75.0, tref=2.0, V_init=-75.0, dt_sub_ms=0.5):
         # Параметры (константы)
         self.tau_m = tau_m          # Временная константа мембраны [мс]
         self.V_th = V_th            # Порог спайка [мВ]
@@ -14,10 +14,12 @@ class LIFNeuron:
         self.g_L = g_L              # Проводимость утечки [нС]
         self.E_L = E_L              # Потенциал покоя [мВ]
         self.tref = tref            # Рефрактерный период [мс]
+        self.dt_sub_ms = float(max(dt_sub_ms, 0.05))  # внутренний шаг интеграции [мс]
         
         # Состояния (наблюдаемые переменные) ✅
         self.V = V_init                     # Текущий мембранный потенциал [мВ]
-        self.spike = 0                      # Флаг спайка [0/1]
+        self.spike = 0                      # Флаг спайка [0/1] за последний вызов step
+        self.n_spikes_last_step = 0         # Число спайков за последний вызов step(dt)
         self.t_ref_remaining = 0.0          # Оставшееся время рефрактерного периода [мс]
         self.activation = 0.0               # Активация для мышц [0/1]
         self.I_incoming = 0.0               # Входящий ток [пА]
@@ -29,6 +31,7 @@ class LIFNeuron:
         """Сброс всех состояний"""
         self.V = self.E_L
         self.spike = 0
+        self.n_spikes_last_step = 0
         self.t_ref_remaining = 0.0
         self.activation = 0.0
         self.I_incoming = 0.0
@@ -36,41 +39,51 @@ class LIFNeuron:
         self.last_spike_time = 0.0
         self.V_prev = self.E_L
 
-    def step(self, dt, I, current_time=0.0):
-        """
-        Обновление состояния нейрона
-        dt: шаг времени [мс]
-        I: входной ток [пА]
-        current_time: текущее время симуляции [мс]
-        Возвращает: активацию для мышц [0/1]
-        """
+    def integrate_substep(self, h: float, I: float, current_time: float = 0.0) -> bool:
+        """Один субшаг h [мс]. Возвращает True, если в этом субшаге был спайк."""
         self.I_incoming = I
         self.V_prev = self.V
-        
-        # Обработка рефрактерного периода
+        spiked = False
+
         if self.t_ref_remaining > 0:
             self.V = self.V_reset
-            self.t_ref_remaining -= dt
-            self.spike = 0
-            self.activation = 0.0
-            return self.activation
-
-        # Обновление мембранного потенциала
-        dv = (-(self.V - self.E_L) + I / self.g_L) * (dt / self.tau_m)
-        self.V += dv
-
-        # Проверка на спайк
-        if self.V >= self.V_th:
-            self.spike = 1
-            self.V = self.V_reset
-            self.t_ref_remaining = self.tref
-            self.activation = 1.0
-            self.spike_count += 1
-            self.last_spike_time = current_time
+            self.t_ref_remaining = max(0.0, self.t_ref_remaining - h)
         else:
-            self.spike = 0
-            self.activation = 0.0
+            dv = (-(self.V - self.E_L) + I / self.g_L) * (h / self.tau_m)
+            self.V += dv
+            if self.V >= self.V_th:
+                spiked = True
+                self.spike_count += 1
+                self.last_spike_time = current_time
+                self.V = self.V_reset
+                self.t_ref_remaining = self.tref
 
+        self.spike = int(spiked)
+        self.activation = float(spiked)
+        return spiked
+
+    def step(self, dt, I, current_time=0.0):
+        """
+        Обновление состояния нейрона с субшаговой интеграцией.
+        dt: шаг времени [мс] (например 20 мс = один шаг среды)
+        I: входной ток [пА]
+        current_time: текущее время симуляции [мс]
+        Возвращает: активацию для мышц [0/1] (1 если был хотя бы один спайк)
+        """
+        self.n_spikes_last_step = 0
+        dt_rem = float(dt)
+        dt_sub = self.dt_sub_ms
+        t_elapsed = 0.0
+
+        while dt_rem > 1e-9:
+            h = min(dt_sub, dt_rem)
+            if self.integrate_substep(h, I, current_time + t_elapsed):
+                self.n_spikes_last_step += 1
+            dt_rem -= h
+            t_elapsed += h
+
+        self.spike = 1 if self.n_spikes_last_step > 0 else 0
+        self.activation = float(self.spike)
         return self.activation
     
     def get_observable_state(self):

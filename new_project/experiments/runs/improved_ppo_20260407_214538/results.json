@@ -1,0 +1,74 @@
+{
+  "baseline_phase3_ppo_mean_len": 63.17,
+  "improved_reward": {
+    "angle_scale": 1.8,
+    "velocity_penalty_coef": 0.00075,
+    "effort_penalty_coef": 0.00018,
+    "survival_bonus": 0.145,
+    "survival_deg": 6.0,
+    "upright_bonus_per_step": 0.024,
+    "termination_penalty": -2.0
+  },
+  "ppo": {
+    "lr": 0.0003,
+    "entropy_coef": 0.025,
+    "clip_epsilon": 0.2,
+    "update_epochs": 4,
+    "batch_size": 512,
+    "gamma": 0.99,
+    "gae_lambda": 0.95
+  },
+  "env": {
+    "current_levels": [
+      90.0,
+      230.0,
+      400.0
+    ],
+    "action_layout": "grid",
+    "grid_side": 3,
+    "syn_tau": 0.12,
+    "u_gain": 0.35
+  },
+  "train": {
+    "steps": 700000,
+    "train_seed": 0
+  },
+  "metrics": {
+    "mean_len": 62.4,
+    "std_len": 5.885575587824865,
+    "lengths_per_seed": [
+      78,
+      56,
+      67,
+      59,
+      59,
+      63,
+      56,
+      72,
+      56,
+      63,
+      60,
+      61,
+      71,
+      60,
+      64,
+      68,
+      56,
+      64,
+      56,
+      56,
+      69,
+      65,
+      57,
+      69,
+      57,
+      61,
+      57,
+      72,
+      61,
+      59
+    ],
+    "n_actions": 10
+  },
+  "gain_vs_phase3_baseline_pct": -1.21893303783442
+}

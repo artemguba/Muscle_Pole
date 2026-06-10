@@ -1,13 +1,16 @@
 {
   "mode": "quick",
   "ppo_training_steps": 35000,
-  "mean_episode_length_pid": 55.125,
-  "mean_episode_length_fuzzy": 72.75,
-  "mean_episode_length_ppo": 49.125,
-  "std_pid": 10.576359250706266,
-  "std_fuzzy": 13.562355990018844,
-  "std_ppo": 3.75624480032918,
+  "mean_episode_length_pid": 600.0,
+  "mean_episode_length_fuzzy": 600.0,
+  "mean_episode_length_ppo": 125.0,
+  "mean_episode_length_random": 25.375,
+  "std_pid": 0.0,
+  "std_fuzzy": 0.0,
+  "std_ppo": 19.150718002205558,
+  "std_random": 7.744958037329835,
   "n_seeds_compare": 8,
-  "classic_12seeds_mean_length_pid": 53.083333333333336,
-  "classic_12seeds_mean_length_fuzzy": 70.33333333333333
+  "classic_12seeds_mean_length_pid": 600.0,
+  "classic_12seeds_mean_length_fuzzy": 600.0,
+  "classic_12seeds_mean_length_random": 26.25
 }

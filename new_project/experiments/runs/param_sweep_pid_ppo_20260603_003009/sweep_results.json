@@ -1,0 +1,297 @@
+{
+  "grid": {
+    "muscle_parameter_set": [
+      "set1",
+      "set2",
+      "set3"
+    ],
+    "muscle_N": [
+      10000,
+      1000,
+      100,
+      50000
+    ],
+    "muscle_w": [
+      25.5,
+      10.0,
+      50.0,
+      2.0,
+      0.5
+    ],
+    "lif_preset": [
+      "default",
+      "fast",
+      "slow",
+      "high_Vth",
+      "low_Vth",
+      "leaky_fast"
+    ]
+  },
+  "train_steps": 80000,
+  "theta_threshold_deg": 24.0,
+  "pid_fail_below": 300,
+  "ppo_win_above": 800,
+  "ppo_margin": 150,
+  "pid_screen_only": false,
+  "ppo_on_pid_fail_only": false,
+  "rows": [
+    {
+      "config_id": "ccb7bfce77",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "default",
+      "lif_params": {
+        "tau_m": 10.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 2.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 78.25,
+        "std_len": 13.91716565971678,
+        "lengths_per_seed": [
+          84,
+          90,
+          72,
+          64,
+          64,
+          68,
+          107,
+          77
+        ]
+      },
+      "train_n_episodes": 1094,
+      "train_last20_mean_len": 77.7,
+      "ppo": {
+        "mean_len": 73.5,
+        "std_len": 11.937336386313323,
+        "min_len": 59,
+        "max_len": 98,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "730e8ecd20",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "fast",
+      "lif_params": {
+        "tau_m": 5.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 1.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 111.75,
+        "std_len": 19.536824204563032,
+        "lengths_per_seed": [
+          127,
+          127,
+          109,
+          87,
+          88,
+          95,
+          145,
+          116
+        ]
+      },
+      "train_n_episodes": 621,
+      "train_last20_mean_len": 805.5,
+      "ppo": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "min_len": 2000,
+        "max_len": 2000,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": true,
+      "ppo_beats_pid": true,
+      "ppo_wins": true
+    },
+    {
+      "config_id": "06dc560f3c",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "slow",
+      "lif_params": {
+        "tau_m": 20.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 4.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 73.75,
+        "std_len": 13.562355990018844,
+        "lengths_per_seed": [
+          79,
+          85,
+          67,
+          60,
+          60,
+          64,
+          102,
+          73
+        ]
+      },
+      "train_n_episodes": 1124,
+      "train_last20_mean_len": 71.4,
+      "ppo": {
+        "mean_len": 72.625,
+        "std_len": 13.190313680879617,
+        "min_len": 59,
+        "max_len": 100,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "df854d22c0",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "high_Vth",
+      "lif_params": {
+        "tau_m": 10.0,
+        "V_th": -50.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 2.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 76.125,
+        "std_len": 13.251768749868827,
+        "lengths_per_seed": [
+          81,
+          87,
+          70,
+          63,
+          63,
+          66,
+          104,
+          75
+        ]
+      },
+      "train_n_episodes": 1113,
+      "train_last20_mean_len": 83.85,
+      "ppo": {
+        "mean_len": 76.0,
+        "std_len": 12.288205727444508,
+        "min_len": 59,
+        "max_len": 101,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "6f61c5aa22",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "low_Vth",
+      "lif_params": {
+        "tau_m": 10.0,
+        "V_th": -62.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 2.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 84.625,
+        "std_len": 14.645285077457523,
+        "lengths_per_seed": [
+          92,
+          97,
+          78,
+          69,
+          69,
+          74,
+          114,
+          84
+        ]
+      },
+      "train_n_episodes": 824,
+      "train_last20_mean_len": 110.45,
+      "ppo": {
+        "mean_len": 1280.0,
+        "std_len": 929.6479172245803,
+        "min_len": 59,
+        "max_len": 2000,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": true,
+      "ppo_beats_pid": true,
+      "ppo_wins": true
+    },
+    {
+      "config_id": "a3c338cc6e",
+      "muscle_parameter_set": "set1",
+      "muscle_N": 10000,
+      "muscle_w": 2.0,
+      "lif_preset": "leaky_fast",
+      "lif_params": {
+        "tau_m": 5.0,
+        "V_th": -50.0,
+        "V_reset": -75.0,
+        "g_L": 6.0,
+        "E_L": -75.0,
+        "tref": 1.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 81.125,
+        "std_len": 13.251768749868827,
+        "lengths_per_seed": [
+          86,
+          92,
+          75,
+          68,
+          68,
+          71,
+          109,
+          80
+        ]
+      },
+      "train_n_episodes": 977,
+      "train_last20_mean_len": 84.3,
+      "ppo": {
+        "mean_len": 104.25,
+        "std_len": 27.045101219999157,
+        "min_len": 59,
+        "max_len": 142,
+        "n_seeds": 8
+      },
+      "pid_fail": true,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    }
+  ]
+}

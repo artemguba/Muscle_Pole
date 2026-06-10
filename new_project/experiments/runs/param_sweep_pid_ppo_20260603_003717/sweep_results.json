@@ -1,0 +1,223 @@
+{
+  "grid": {
+    "muscle_parameter_set": [
+      "set1",
+      "set2",
+      "set3"
+    ],
+    "muscle_N": [
+      10000,
+      1000,
+      100,
+      50000
+    ],
+    "muscle_w": [
+      25.5,
+      10.0,
+      50.0,
+      2.0,
+      0.5
+    ],
+    "lif_preset": [
+      "default",
+      "fast",
+      "slow",
+      "high_Vth",
+      "low_Vth",
+      "leaky_fast"
+    ]
+  },
+  "train_steps": 150000,
+  "theta_threshold_deg": 24.0,
+  "pid_fail_below": 300,
+  "ppo_win_above": 600,
+  "ppo_margin": 100,
+  "pid_screen_only": false,
+  "ppo_on_pid_fail_only": false,
+  "rows": [
+    {
+      "config_id": "9b8f14075e",
+      "muscle_parameter_set": "set2",
+      "muscle_N": 10000,
+      "muscle_w": 25.5,
+      "lif_preset": "default",
+      "lif_params": {
+        "tau_m": 10.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 2.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "lengths_per_seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "include_neuron_state": true,
+      "train_n_episodes": 452,
+      "train_last20_mean_len": 1959.45,
+      "ppo": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "min_len": 2000,
+        "max_len": 2000,
+        "n_seeds": 10
+      },
+      "pid_fail": false,
+      "ppo_ok": true,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "04faec55ed",
+      "muscle_parameter_set": "set2",
+      "muscle_N": 10000,
+      "muscle_w": 25.5,
+      "lif_preset": "fast",
+      "lif_params": {
+        "tau_m": 5.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 1.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "lengths_per_seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "include_neuron_state": true,
+      "train_n_episodes": 897,
+      "train_last20_mean_len": 36.05,
+      "ppo": {
+        "mean_len": 35.1,
+        "std_len": 0.9433981132056604,
+        "min_len": 34,
+        "max_len": 37,
+        "n_seeds": 10
+      },
+      "pid_fail": false,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "98cb8e7dd9",
+      "muscle_parameter_set": "set2",
+      "muscle_N": 10000,
+      "muscle_w": 25.5,
+      "lif_preset": "slow",
+      "lif_params": {
+        "tau_m": 20.0,
+        "V_th": -56.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 4.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "lengths_per_seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "include_neuron_state": true,
+      "train_n_episodes": 1359,
+      "train_last20_mean_len": 59.1,
+      "ppo": {
+        "mean_len": 72.0,
+        "std_len": 11.41052146047673,
+        "min_len": 59,
+        "max_len": 96,
+        "n_seeds": 10
+      },
+      "pid_fail": false,
+      "ppo_ok": false,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    },
+    {
+      "config_id": "061c072260",
+      "muscle_parameter_set": "set2",
+      "muscle_N": 10000,
+      "muscle_w": 25.5,
+      "lif_preset": "high_Vth",
+      "lif_params": {
+        "tau_m": 10.0,
+        "V_th": -50.0,
+        "V_reset": -75.0,
+        "g_L": 4.0,
+        "E_L": -75.0,
+        "tref": 2.0
+      },
+      "theta_threshold_deg": 24.0,
+      "pid": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "lengths_per_seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "include_neuron_state": true,
+      "train_n_episodes": 983,
+      "train_last20_mean_len": 1217.8,
+      "ppo": {
+        "mean_len": 2000.0,
+        "std_len": 0.0,
+        "min_len": 2000,
+        "max_len": 2000,
+        "n_seeds": 10
+      },
+      "pid_fail": false,
+      "ppo_ok": true,
+      "ppo_beats_pid": false,
+      "ppo_wins": false
+    }
+  ]
+}

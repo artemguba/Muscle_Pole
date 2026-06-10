@@ -1,0 +1,56 @@
+{
+  "script": "train_balance_domain_randomized.py",
+  "train_steps": 50000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "theta_deg": 12.0,
+  "train_max_episode_steps": 2000,
+  "domain_randomization": {
+    "muscle_sets": [
+      "set1",
+      "set2",
+      "set3"
+    ],
+    "muscle_n_values": [
+      1000,
+      10000,
+      50000
+    ],
+    "muscle_w_values": [
+      10.0,
+      25.5,
+      50.0
+    ],
+    "lif_presets": [
+      "default",
+      "fast",
+      "slow"
+    ]
+  },
+  "reward_config": {
+    "angle_scale": 7.0,
+    "velocity_penalty_coef": 0.007,
+    "effort_penalty_coef": 0.0004,
+    "survival_bonus": 0.12,
+    "survival_deg": 2.0,
+    "upright_bonus_per_step": 0.015,
+    "termination_penalty": -2.0,
+    "progress_bonus_coef": 0.0,
+    "reward_scale": 1.0,
+    "center_on_reset": true,
+    "origin_drift_penalty_coef": 1.5,
+    "origin_velocity_drift_coef": 1.2,
+    "upright_bonus_max_deg": 3.0
+  },
+  "n_runs_aggregated": 3,
+  "avg_curve_png": "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_domain_randomized_20260609_173238\\figures\\45_domain_randomized_avg_learning.png",
+  "avg_curve_csv": "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_domain_randomized_20260609_173238\\figures\\45_domain_randomized_avg_learning.csv",
+  "models": [
+    "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_domain_randomized_20260609_173238\\models\\ppo_balance_seed0.pt",
+    "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_domain_randomized_20260609_173238\\models\\ppo_balance_seed1.pt",
+    "C:\\Users\\vvguba\\OneDrive\\Рабочий стол\\лаборатория нейробиоморфных технологий\\CPG\\Muscle_Pole\\new_project\\experiments\\runs\\balance_domain_randomized_20260609_173238\\models\\ppo_balance_seed2.pt"
+  ]
+}

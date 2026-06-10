@@ -1,0 +1,47 @@
+{
+  "source_mode": "pid_fail_not_wins",
+  "train_source": "set1|N10000|w0.5|fast",
+  "train_source_pid_mean_len": 73.125,
+  "train_source_ppo_mean_len": 71.0,
+  "train_source_ppo_wins": false,
+  "train_steps_per_method": 80000,
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "eval_max_steps": 1200,
+  "train_return_gain": {
+    "PPO": 0.365641570109581,
+    "A2C": 1.5132391037921238,
+    "REINFORCE": 11.858640268276048,
+    "DQN": 7.932203131874601
+  },
+  "method_summary": [
+    {
+      "method": "PPO",
+      "mean_len": 73.41964285714286,
+      "median_len": 71.75,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "REINFORCE",
+      "mean_len": 72.54464285714286,
+      "median_len": 71.75,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "A2C",
+      "mean_len": 71.88392857142857,
+      "median_len": 71.75,
+      "success_800_rate": 0.0
+    },
+    {
+      "method": "DQN",
+      "mean_len": 70.95535714285714,
+      "median_len": 71.25,
+      "success_800_rate": 0.0
+    }
+  ]
+}
